@@ -1,9 +1,10 @@
 import "./App.css";
 import { createBrowserRouter, Link, RouterProvider } from "react-router-dom";
-import Signup from "./pages/SignUp";
-import Signin from "./pages/SignIn";
+import SignUpPage from "./pages/SignUp";
+import SignInPage from "./pages/SignIn";
 import ErrorPage from "./pages/Error";
 import DashboardPage from "./pages/dashboard";
+import BalancePage from "./pages/balance";
 
 function App() {
   const myRouter = createBrowserRouter([
@@ -14,11 +15,15 @@ function App() {
     },
     {
       path: "/login",
-      element: <Signin />,
+      element: <SignInPage />,
     },
     {
       path: "/register",
-      element: <Signup />,
+      element: <SignUpPage />,
+    },
+    {
+      path: "/balance",
+      element: <BalancePage />,
     },
   ]);
 
