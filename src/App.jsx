@@ -6,6 +6,9 @@ import ErrorPage from "./pages/error";
 import DashboardPage from "./pages/Dashboard";
 import BalancePage from "./pages/balance";
 
+// Latihan
+import PageLatihanDashboard from "./latihan/pages/PageDashboard";
+
 function App() {
   const myRouter = createBrowserRouter([
     {
@@ -24,6 +27,10 @@ function App() {
     {
       path: "/balance",
       element: <BalancePage />,
+    },
+    {
+      path: "/latihan/dashboard",
+      element: <PageLatihanDashboard />,
     },
   ]);
 
