@@ -5,8 +5,17 @@ import "./App.css";
 
 import App from "./App";
 
+import { CounterContextProvider } from "./latihan/context/counterContext";
+import Parent from "./latihan/Parent";
+
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <App />
+    {/* <App /> */}
+
+    {/* latihan */}
+
+    <CounterContextProvider>
+      <Parent />
+    </CounterContextProvider>
   </StrictMode>,
 );
