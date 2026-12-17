@@ -4,15 +4,14 @@ import "./index.css";
 import "./App.css";
 import App from "./App";
 import { ThemeContextProvider } from "./components/context/themeContext";
-
-import Form from "./latihan/Form";
+import { AuthContextProvider } from "./components/context/authContext";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    {/* <ThemeContextProvider>
-      <App />
-    </ThemeContextProvider> */}
-
-    <Form />
+    <AuthContextProvider>
+      <ThemeContextProvider>
+        <App />
+      </ThemeContextProvider>
+    </AuthContextProvider>
   </StrictMode>,
 );

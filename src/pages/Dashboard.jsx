@@ -1,3 +1,4 @@
+import React, { useContext, useEffect, useState } from "react";
 import MainLayout from "../components/Layouts/MainLayout";
 import CardBalance from "../components/Fragments/CardBalance";
 import CardGoal from "../components/Fragments/CardGoal";
@@ -11,11 +12,33 @@ import {
   bills,
   expensesBreakdowns,
   balances,
-  goals,
   expensesStatistics,
 } from "../data";
 
+import { goalService } from "../service/dataService";
+import { AuthContext } from "../components/context/authContext";
+
 function Dashboard() {
+  const { logout } = useContext(AuthContext);
+  const [goals, setGoals] = useState(null);
+
+  const fetchGoals = async () => {
+    try {
+      const data = await goalService();
+      setGoals(data);
+      console.log("Data goals:", data);
+    } catch (err) {
+      console.error("Gagal mengambil data goals:", err);
+      if (err.status === 401) {
+        logout();
+      }
+    }
+  };
+
+  useEffect(() => {
+    fetchGoals();
+  }, []);
+
   return (
     <>
       <MainLayout>
@@ -24,7 +47,11 @@ function Dashboard() {
             <CardBalance data={balances} />
           </div>
           <div className="sm:col-span-4">
-            <CardGoal data={goals} />
+            {goals ? (
+              <CardGoal data={goals} />
+            ) : (
+              <div className="p-4">Memuat goals...</div>
+            )}
           </div>
           <div className="sm:col-span-4">
             <CardUpcomingBill data={bills} />
