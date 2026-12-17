@@ -5,18 +5,14 @@ import "./App.css";
 import App from "./App";
 import { ThemeContextProvider } from "./components/context/themeContext";
 
-import { CounterContextProvider } from "./latihan/context/counterContext";
-import Parent from "./latihan/Parent";
+import Form from "./latihan/Form";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <ThemeContextProvider>
+    {/* <ThemeContextProvider>
       <App />
-    </ThemeContextProvider>
+    </ThemeContextProvider> */}
 
-    {/* latihan */}
-    {/* <CounterContextProvider>
-      <Parent />
-    </CounterContextProvider> */}
+    <Form />
   </StrictMode>,
 );
