@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import MainLayout from "../components/Layouts/MainLayout";
 import CardBalance from "../components/Fragments/CardBalance";
 import CardGoal from "../components/Fragments/CardGoal";
@@ -18,9 +18,21 @@ import {
 import { goalService } from "../service/dataService";
 import { AuthContext } from "../components/context/authContext";
 
+import AppSnackbar from "../components/Elements/AppSnackbar";
+
 function Dashboard() {
   const { logout } = useContext(AuthContext);
   const [goals, setGoals] = useState(null);
+
+  const [snackbar, setSnackbar] = useState({
+    open: false,
+    message: "",
+    severity: "success",
+  });
+
+  const handleCloseSnackbar = () => {
+    setSnackbar((prev) => ({ ...prev, open: false }));
+  };
 
   const fetchGoals = async () => {
     try {
@@ -28,7 +40,11 @@ function Dashboard() {
       setGoals(data);
       console.log("Data goals:", data);
     } catch (err) {
-      console.error("Gagal mengambil data goals:", err);
+      setSnackbar({
+        open: true,
+        message: "Gagal mengambil data goals.",
+        severity: "error",
+      });
       if (err.status === 401) {
         logout();
       }
@@ -47,11 +63,7 @@ function Dashboard() {
             <CardBalance data={balances} />
           </div>
           <div className="sm:col-span-4">
-            {goals ? (
-              <CardGoal data={goals} />
-            ) : (
-              <div className="p-4">Memuat goals...</div>
-            )}
+            <CardGoal data={goals} />
           </div>
           <div className="sm:col-span-4">
             <CardUpcomingBill data={bills} />
@@ -66,6 +78,13 @@ function Dashboard() {
             <CardExpensesBreakdown data={expensesBreakdowns} />
           </div>
         </div>
+
+        <AppSnackbar
+          open={snackbar.open}
+          message={snackbar.message}
+          severity={snackbar.severity}
+          onClose={handleCloseSnackbar}
+        />
       </MainLayout>
     </>
   );
